@@ -1,0 +1,35 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+
+<div class="container">
+<h2>Checklist Operativo</h2>
+
+<form method="post">
+
+<h3>Reactor</h3>
+
+<label>Temperatura</label>
+<input type="text" name="temperatura">
+<input type="checkbox" name="temp_ok"> OK
+
+<label>Presión</label>
+<input type="text" name="presion">
+<input type="checkbox" name="pres_ok"> OK
+
+<h3>Columna</h3>
+
+<label>Flujo</label>
+<input type="text" name="flujo">
+<input type="checkbox" name="flujo_ok"> OK
+
+<label>Nivel</label>
+<input type="text" name="nivel">
+<input type="checkbox" name="nivel_ok"> OK
+
+<label>pH</label>
+<input type="text" name="ph">
+<input type="checkbox" name="ph_ok"> OK
+
+<button type="submit">Guardar</button>
+
+</form>
+</div>

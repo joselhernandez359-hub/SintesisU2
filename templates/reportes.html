@@ -1,0 +1,42 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+
+<div class="container">
+<h2>Reportes</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Usuario</th>
+            <th>Temp</th><th>OK</th>
+            <th>Presión</th><th>OK</th>
+            <th>Flujo</th><th>OK</th>
+            <th>Nivel</th><th>OK</th>
+            <th>pH</th><th>OK</th>
+        </tr>
+    </thead>
+
+    <tbody>
+    {% for r in registros %}
+    <tr>
+        <td>{{r.usuario}}</td>
+
+        <td>{{r.temperatura}}</td>
+        <td class="{{ 'ok' if r.temp_ok == '✔' else 'fail' }}">{{r.temp_ok}}</td>
+
+        <td>{{r.presion}}</td>
+        <td class="{{ 'ok' if r.pres_ok == '✔' else 'fail' }}">{{r.pres_ok}}</td>
+
+        <td>{{r.flujo}}</td>
+        <td class="{{ 'ok' if r.flujo_ok == '✔' else 'fail' }}">{{r.flujo_ok}}</td>
+
+        <td>{{r.nivel}}</td>
+        <td class="{{ 'ok' if r.nivel_ok == '✔' else 'fail' }}">{{r.nivel_ok}}</td>
+
+        <td>{{r.ph}}</td>
+        <td class="{{ 'ok' if r.ph_ok == '✔' else 'fail' }}">{{r.ph_ok}}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+</div>
